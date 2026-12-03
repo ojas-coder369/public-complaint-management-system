@@ -53,14 +53,14 @@ const StaffQueueScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
-        <View>
+        <View style={{ flex: 1, marginRight: 10 }}>
           <Text style={styles.title}>Field Staff Work Queue</Text>
-          <Text style={styles.sub}>
+          <Text style={styles.sub} numberOfLines={2}>
             {user?.department_name || 'Municipal Dept'} • {user?.city_name}
           </Text>
         </View>
         <View style={styles.overdueToggle}>
-          <Text style={styles.overdueLabel}>Overdue Only</Text>
+          <Text style={styles.overdueLabel}>Overdue</Text>
           <Switch
             value={overdueOnly}
             onValueChange={setOverdueOnly}

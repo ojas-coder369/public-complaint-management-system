@@ -115,10 +115,10 @@ const SuperAdminDashboardScreen = () => {
 
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.statsGrid}>
-          <StatCard title="Active Cities" value={stats.active_cities || 0} icon="business" color={COLORS.primary} bg={COLORS.primaryLight} />
-          <StatCard title="Total Citizens" value={stats.total_citizens || 0} icon="people" color={COLORS.purple} bg={COLORS.purpleLight} />
-          <StatCard title="All Complaints" value={stats.total_complaints || 0} icon="documents" color={COLORS.warning} bg={COLORS.warningLight} />
-          <StatCard title="Resolution Rate" value={`${stats.global_resolution_rate || 0}%`} icon="trending-up" color={COLORS.success} bg={COLORS.successLight} />
+          <StatCard style={{ minWidth: '46%' }} title="Active Cities" value={stats.active_cities || 0} icon="business" color={COLORS.primary} bg={COLORS.primaryLight} />
+          <StatCard style={{ minWidth: '46%' }} title="Total Citizens" value={stats.total_citizens || 0} icon="people" color={COLORS.purple} bg={COLORS.purpleLight} />
+          <StatCard style={{ minWidth: '46%' }} title="All Complaints" value={stats.total_complaints || 0} icon="documents" color={COLORS.warning} bg={COLORS.warningLight} />
+          <StatCard style={{ minWidth: '46%' }} title="Resolution Rate" value={`${stats.global_resolution_rate || 0}%`} icon="trending-up" color={COLORS.success} bg={COLORS.successLight} />
         </View>
 
         <View style={styles.tabRow}>

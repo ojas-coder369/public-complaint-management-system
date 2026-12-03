@@ -7,8 +7,9 @@ export const TOKEN_STORAGE_KEY = 'pcms_mobile_token'
 export const USER_STORAGE_KEY = 'pcms_mobile_user'
 export const API_URL_STORAGE_KEY = 'pcms_mobile_api_url'
 
-// Optional: Set your deployed cloud backend URL here before building APK (or configure anytime inside the app)
-export const CLOUD_API_URL = process.env.EXPO_PUBLIC_API_URL || ''
+// Default deployed Render cloud backend URL (configurable anytime inside the app)
+export const CLOUD_API_URL =
+  process.env.EXPO_PUBLIC_API_URL || 'https://pcms-backend-api-6sj4.onrender.com/api'
 
 export function detectDefaultApiUrl() {
   if (CLOUD_API_URL && CLOUD_API_URL.trim()) {
@@ -84,7 +85,7 @@ export async function resetApiUrlToAuto() {
 
 const api = axios.create({
   baseURL: activeBaseUrl,
-  timeout: 15000,
+  timeout: 65000,
   headers: {
     'Content-Type': 'application/json',
   },

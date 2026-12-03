@@ -50,7 +50,7 @@ const LoginScreen = ({ navigation }) => {
     } catch (err) {
       setError(
         err.response?.data?.error ||
-          'Login failed. Check credentials or tap Server URL below to connect to your laptop.'
+          `Login failed (${err.message || 'Network Error'}). Check Server URL below or wait ~40s if Render free server is waking up.`
       )
     } finally {
       setLoading(false)
@@ -168,7 +168,10 @@ const LoginScreen = ({ navigation }) => {
                   disabled={loading}
                 >
                   {loading ? (
-                    <ActivityIndicator color="#ffffff" />
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                      <ActivityIndicator color="#ffffff" />
+                      <Text style={styles.loginBtnText}>Connecting to Cloud...</Text>
+                    </View>
                   ) : (
                     <Text style={styles.loginBtnText}>Sign In to Portal</Text>
                   )}

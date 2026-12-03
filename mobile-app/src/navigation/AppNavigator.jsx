@@ -1,5 +1,6 @@
 import React from 'react'
 import { View, ActivityIndicator } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { NavigationContainer } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
@@ -32,6 +33,7 @@ const Tab = createBottomTabNavigator()
 
 const MainTabs = () => {
   const { user, isAuthenticated } = useAuth()
+  const insets = useSafeAreaInsets()
   const role = user?.role
 
   return (
@@ -43,9 +45,9 @@ const MainTabs = () => {
         tabBarStyle: {
           backgroundColor: '#ffffff',
           borderTopColor: '#e2e8f0',
-          height: 60,
-          paddingBottom: 6,
-          paddingTop: 4,
+          height: 58 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 8),
+          paddingTop: 6,
         },
         tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
         tabBarIcon: ({ color, size }) => {
@@ -115,7 +117,7 @@ const MainTabs = () => {
 }
 
 const AppNavigator = () => {
-  const { loading } = useAuth()
+  const { loading, isAuthenticated } = useAuth()
 
   if (loading) {
     return (
@@ -129,8 +131,12 @@ const AppNavigator = () => {
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="MainTabs" component={MainTabs} />
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Register" component={RegisterScreen} />
+        {!isAuthenticated && (
+          <>
+            <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen name="Register" component={RegisterScreen} />
+          </>
+        )}
         <Stack.Screen name="SubmitComplaint" component={SubmitComplaintScreen} />
         <Stack.Screen name="AnonymousSubmit" component={AnonymousSubmitScreen} />
         <Stack.Screen name="AnonymousTrack" component={AnonymousTrackScreen} />

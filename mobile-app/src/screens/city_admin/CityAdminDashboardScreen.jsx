@@ -94,10 +94,10 @@ const CityAdminDashboardScreen = ({ navigation }) => {
 
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.statsGrid}>
-          <StatCard title="Total Grievances" value={stats.total_complaints || 0} icon="layers" color={COLORS.primary} bg={COLORS.primaryLight} />
-          <StatCard title="Pending Assign" value={stats.pending || 0} icon="time" color={COLORS.warning} bg={COLORS.warningLight} />
-          <StatCard title="Resolved" value={stats.resolved || 0} icon="checkmark-done" color={COLORS.success} bg={COLORS.successLight} />
-          <StatCard title="Overdue SLA" value={stats.overdue || 0} icon="warning" color={COLORS.danger} bg={COLORS.dangerLight} />
+          <StatCard style={{ minWidth: '46%' }} title="Total Grievances" value={stats.total_complaints || 0} icon="layers" color={COLORS.primary} bg={COLORS.primaryLight} />
+          <StatCard style={{ minWidth: '46%' }} title="Pending Assign" value={stats.pending || 0} icon="time" color={COLORS.warning} bg={COLORS.warningLight} />
+          <StatCard style={{ minWidth: '46%' }} title="Resolved" value={stats.resolved || 0} icon="checkmark-done" color={COLORS.success} bg={COLORS.successLight} />
+          <StatCard style={{ minWidth: '46%' }} title="Overdue SLA" value={stats.overdue || 0} icon="warning" color={COLORS.danger} bg={COLORS.dangerLight} />
         </View>
 
         <TouchableOpacity

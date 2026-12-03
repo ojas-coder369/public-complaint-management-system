@@ -37,13 +37,13 @@ export const PriorityBadge = ({ priority }) => {
   )
 }
 
-export const StatCard = ({ title, value, icon, color = COLORS.primary, bg = COLORS.primaryLight, subtitle }) => (
-  <View style={styles.statCard}>
+export const StatCard = ({ title, value, icon, color = COLORS.primary, bg = COLORS.primaryLight, subtitle, style }) => (
+  <View style={[styles.statCard, style]}>
     <View style={[styles.statIconWrap, { backgroundColor: bg }]}>
       <Ionicons name={icon} size={20} color={color} />
     </View>
     <Text style={styles.statValue}>{value}</Text>
-    <Text style={styles.statTitle}>{title}</Text>
+    <Text style={styles.statTitle} numberOfLines={1}>{title}</Text>
     {subtitle ? <Text style={styles.statSub}>{subtitle}</Text> : null}
   </View>
 )
@@ -69,12 +69,12 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
+    minWidth: 0,
     backgroundColor: '#ffffff',
     borderRadius: 14,
     padding: 12,
     borderWidth: 1,
     borderColor: COLORS.border,
-    minWidth: '45%',
   },
   statIconWrap: {
     width: 34,
