@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "PCMS Nagrik",
+    "slug": "pcms-nagrik",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0284c7"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pcms.nagrik",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Capture site photos of civic grievances and repair evidence.",
+        "NSPhotoLibraryUsageDescription": "Upload photos from gallery as complaint or resolution evidence.",
+        "NSLocationWhenInUseUsageDescription": "Tag exact GPS coordinates of civic issues for rapid municipal dispatch."
+      }
+    },
+    "android": {
+      "package": "com.pcms.nagrik",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0284c7",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow PCMS Nagrik to capture GPS coordinates of civic issues."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow PCMS Nagrik to attach grievance photos.",
+          "cameraPermission": "Allow PCMS Nagrik to capture site photos."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
